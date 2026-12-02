@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Viaje nuevo</title>
+<meta name="theme-color" content="#0f1a1d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{--bg:#0f1a1d;--card:#16262b;--card2:#1c3036;--line:#2a4047;--tx:#eef3f1;--muted:#9fb2b0;--lamp:#f2b33d;--lamp-ink:#2a1a00;--moss:#86c495;--blood:#e46a5e;--r:14px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 120px}
+a{color:var(--lamp)}
+header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+header a.back{color:var(--muted);text-decoration:none;font-size:1.4rem;line-height:1;padding:4px 8px 4px 0}
+h1{font:400 1.7rem/1.1 "IM Fell English SC",serif;margin:0;color:var(--lamp)}
+.steps{display:flex;gap:6px;margin:0 0 18px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line)}
+.steps i.on{background:var(--lamp)}
+section{display:none}section.on{display:block}
+h2{font-size:1.25rem;margin:0 0 4px}
+.hint{color:var(--muted);margin:0 0 16px;font-size:.94rem}
+label.f{display:block;margin:0 0 14px}
+label.f>span{display:block;font-weight:700;margin-bottom:5px;font-size:.95rem}
+label.f>small{display:block;color:var(--muted);font-size:.84rem;margin-top:4px}
+input[type=text],input[type=number],input[type=date],input[type=time],textarea,select{width:100%;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit;min-height:46px}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--lamp);outline-offset:1px;border-color:transparent}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.row2 input{min-width:0;-webkit-appearance:none;appearance:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:9px 14px;font:inherit;font-size:.92rem;cursor:pointer;min-height:42px}
+.chip[aria-pressed=true]{background:var(--lamp);color:var(--lamp-ink);border-color:var(--lamp);font-weight:700}
+.chip.no[aria-pressed=true]{background:var(--blood);border-color:var(--blood);color:#fff}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;margin:0 0 16px}
+.seg button{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:10px;padding:10px 6px;font:inherit;font-size:.9rem;cursor:pointer;min-height:58px}
+.seg button small{display:block;color:var(--muted);font-size:.76rem}
+.seg button[aria-pressed=true]{border-color:var(--lamp);background:var(--card2);box-shadow:inset 0 0 0 1px var(--lamp)}
+.seg button[aria-pressed=true] small{color:var(--tx)}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin:0 0 12px}
+.stage .top{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.stage .num{width:28px;height:28px;border-radius:50%;background:var(--lamp);color:var(--lamp-ink);font-weight:700;display:grid;place-items:center;flex:none}
+.stage .top input{flex:1}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;width:38px;height:38px;font-size:1rem;cursor:pointer;flex:none}
+.icon-btn:disabled{opacity:.3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--card2);color:var(--tx);border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;min-height:48px;text-decoration:none}
+.btn.pri{background:var(--lamp);color:var(--lamp-ink);border-color:var(--lamp)}
+.btn.ghost{background:none}
+.res{display:grid;grid-template-columns:1fr 88px 76px 38px;gap:6px;margin-bottom:6px}
+.res input{min-height:42px;padding:8px}
+nav.foot{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:22px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+nav.foot div{max-width:640px;margin:0 auto;display:flex;gap:10px}
+nav.foot .btn{flex:1}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;font:500 .8rem/1.55 "JetBrains Mono",monospace;max-height:52vh;overflow:auto}
+.ok{color:var(--moss)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:0 0 14px}
+.card ol{margin:6px 0 0;padding-left:20px}.card li{margin:4px 0}
+.warn{border-left:3px solid var(--lamp);padding:8px 12px;background:var(--card);border-radius:0 10px 10px 0;margin:0 0 16px;font-size:.92rem}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--moss);color:#0d1f14;padding:10px 16px;border-radius:10px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:420px){.res{grid-template-columns:1fr 1fr 38px}.res .t{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <header><a class="back" href="../" aria-label="Volver a los viajes">‹</a><h1>Viaje nuevo</h1></header>
+  <div class="steps" id="steps"></div>
+
+  <!-- 1 · destino -->
+  <section data-s="1">
+    <h2>¿Adónde vais?</h2>
+    <p class="hint">Una ciudad, o varias en orden si es una ruta. Con las fechas de cada etapa.</p>
+    <div id="stages"></div>
+    <button class="btn ghost" id="addStage" type="button">+ Añadir otra parada</button>
+    <label class="f" style="margin-top:16px"><span>Nombre del viaje (opcional)</span><input type="text" id="nombre" placeholder="Ej.: Ruta por la Toscana"><small>Si lo dejáis vacío, Claude le busca un nombre con gracia, como «Misión Auld Reekie».</small></label>
+  </section>
+
+  <!-- 2 · llegada y vuelta -->
+  <section data-s="2">
+    <h2>Llegada y vuelta</h2>
+    <p class="hint">Sirve para organizar el primer y el último día. La dirección del alojamiento no hace falta: la ponéis vosotros en el móvil.</p>
+    <label class="f"><span>Salís desde</span><input type="text" id="origen" placeholder="Ej.: Lanzarote"></label>
+    <span style="font-weight:700;font-size:.95rem">Cómo llegáis</span>
+    <div class="seg" id="medio" style="margin-top:6px"><button data-v="avión">Avión</button><button data-v="tren">Tren</button><button data-v="coche">Coche</button><button data-v="barco">Barco</button></div>
+    <div class="row2"><label class="f"><span>Llegáis el primer día a las</span><input type="time" id="hLlega"></label><label class="f"><span>Os vais el último día a las</span><input type="time" id="hSale"></label></div>
+    <label class="f"><span>Vuelo, aeropuerto o estación (opcional)</span><input type="text" id="vuelo" placeholder="Ej.: Jet2 directo, aeropuerto de Edimburgo"></label>
+    <label class="f"><span>¿Por qué zona os alojáis? (opcional)</span><input type="text" id="zona" placeholder="Ej.: centro, cerca de la estación"><small>Solo el barrio, para pensar las rutas. Nunca la dirección exacta.</small></label>
+    <span style="font-weight:700;font-size:.95rem">¿Alquiláis coche allí?</span>
+    <div class="seg" id="coche" style="margin-top:6px"><button data-v="no">No</button><button data-v="algún día">Algún día</button><button data-v="todo el viaje">Todo el viaje</button></div>
+  </section>
+
+  <!-- 3 · quiénes y ritmo -->
+  <section data-s="3">
+    <h2>Quiénes sois y a qué ritmo</h2>
+    <p class="hint">Para que el juego no se convierta en una maratón.</p>
+    <div class="row2"><label class="f"><span>Viajeros</span><input type="number" id="viajeros" min="1" max="20" value="2"></label><label class="f"><span>Móviles que se sincronizan</span><input type="number" id="moviles" min="1" max="10" value="2"></label></div>
+    <span style="font-weight:700;font-size:.95rem">Tipo de viaje</span>
+    <div class="chips" id="grupo" style="margin-top:6px" data-single="1"><button class="chip" data-v="pareja">Pareja</button><button class="chip" data-v="amigos">Amigos</button><button class="chip" data-v="familia con niños">Familia con niños</button><button class="chip" data-v="solo">Solo/a</button><button class="chip" data-v="con mayores">Con personas mayores</button></div>
+    <span style="font-weight:700;font-size:.95rem">Ritmo</span>
+    <div class="seg" id="ritmo" style="margin-top:6px"><button data-v="tranquilo">Tranquilo<small>3–4 cosas al día</small></button><button data-v="medio">Medio<small>5–6</small></button><button data-v="intenso">Intenso<small>verlo todo</small></button></div>
+    <span style="font-weight:700;font-size:.95rem">Andar</span>
+    <div class="seg" id="andar" style="margin-top:6px"><button data-v="poco">Poco<small>&lt; 8 km/día</small></button><button data-v="normal">Normal<small>8–15</small></button><button data-v="mucho">Mucho<small>15+</small></button></div>
+    <span style="font-weight:700;font-size:.95rem">Presupuesto</span>
+    <div class="seg" id="presu" style="margin-top:6px"><button data-v="ajustado">Ajustado</button><button data-v="medio">Medio</button><button data-v="sin mirar mucho">Sin mirar mucho</button></div>
+    <label class="f"><span>Salir a correr</span><select id="correr"><option value="no">No</option><option value="trotes cortos cerca del alojamiento">Trotes cortos cerca del alojamiento</option><option value="rutas de 5–10 km">Rutas de 5–10 km</option><option value="rutas largas y bonitas">Rutas largas y bonitas</option></select></label>
+    <label class="f"><span>Comida: alergias, dietas o manías (opcional)</span><input type="text" id="dieta" placeholder="Ej.: uno es vegetariano, nada de marisco"></label>
+  </section>
+
+  <!-- 4 · intereses -->
+  <section data-s="4">
+    <h2>Qué os gusta</h2>
+    <p class="hint">Tocad todo lo que os apetezca. Con esto se eligen los sitios, los filtros y las insignias.</p>
+    <div class="chips" id="gustos">
+      <button class="chip" data-v="historia">Historia</button><button class="chip" data-v="misterio, crímenes y fantasmas">Misterio y crímenes</button><button class="chip" data-v="leyendas y curiosidades">Leyendas y curiosidades</button><button class="chip" data-v="museos">Museos</button><button class="chip" data-v="arte">Arte</button><button class="chip" data-v="arquitectura">Arquitectura</button><button class="chip" data-v="cine y series">Cine y series</button><button class="chip" data-v="libros">Libros</button><button class="chip" data-v="comida típica y barata">Comida típica</button><button class="chip" data-v="restaurantes buenos">Restaurantes buenos</button><button class="chip" data-v="mercados">Mercados</button><button class="chip" data-v="cafés y dulces">Cafés y dulces</button><button class="chip" data-v="bares y pubs">Bares y pubs</button><button class="chip" data-v="vino o cerveza local">Vino o cerveza local</button><button class="chip" data-v="música en directo">Música en directo</button><button class="chip" data-v="vida nocturna">Vida nocturna</button><button class="chip" data-v="miradores">Miradores</button><button class="chip" data-v="naturaleza y parques">Naturaleza</button><button class="chip" data-v="playas">Playas</button><button class="chip" data-v="senderismo">Senderismo</button><button class="chip" data-v="pueblos cercanos">Pueblos cerca</button><button class="chip" data-v="acantilados y costa">Costa y acantilados</button><button class="chip" data-v="barcos y ferris">Barcos y ferris</button><button class="chip" data-v="fiestas y eventos de esas fechas">Fiestas de esas fechas</button><button class="chip" data-v="Navidad">Navidad</button><button class="chip" data-v="compras">Compras</button><button class="chip" data-v="fotografía">Fotografía</button><button class="chip" data-v="deporte">Deporte</button><button class="chip" data-v="planes para niños">Planes para niños</button>
+    </div>
+    <span style="font-weight:700;font-size:.95rem">Lo que NO os interesa</span>
+    <div class="chips" id="nogustos" style="margin-top:6px">
+      <button class="chip no" data-v="museos">Museos</button><button class="chip no" data-v="iglesias">Iglesias</button><button class="chip no" data-v="madrugar">Madrugar</button><button class="chip no" data-v="colas largas">Colas largas</button><button class="chip no" data-v="sitios muy turísticos">Muy turístico</button><button class="chip no" data-v="vida nocturna">Noche</button><button class="chip no" data-v="compras">Compras</button><button class="chip no" data-v="subidas largas">Cuestas</button>
+    </div>
+    <label class="f"><span>Algo más que queráis ver o hacer sí o sí</span><textarea id="siosi" placeholder="Ej.: ver un partido, el museo del chocolate, un pueblo concreto…"></textarea></label>
+  </section>
+
+  <!-- 5 · reservas -->
+  <section data-s="5">
+    <h2>Lo que ya tenéis reservado</h2>
+    <p class="hint">Free tours, entradas, cenas, excursiones… El plan de cada día se organiza alrededor. Los códigos se apuntan después en la app.</p>
+    <div id="reservas"></div>
+    <button class="btn ghost" id="addRes" type="button">+ Añadir reserva</button>
+    <label class="f" style="margin-top:16px"><span>¿Queréis que Claude os diga qué conviene reservar?</span><select id="sugRes"><option value="sí">Sí, con enlaces</option><option value="no">No hace falta</option></select></label>
+  </section>
+
+  <!-- 6 · la app -->
+  <section data-s="6">
+    <h2>Cómo queréis la app</h2>
+    <p class="hint">Todas traen mapa sin conexión, rutas a pie y en transporte, tiempo con plan B, maleta, reservas, viaje compartido y lista de cosas hechas.</p>
+    <span style="font-weight:700;font-size:.95rem">Juego</span>
+    <div class="seg" id="juego" style="margin-top:6px"><button data-v="con niveles y experiencia, pero a ritmo tranquilo">Con niveles<small>XP, insignias</small></button><button data-v="sin puntos, solo la lista de cosas hechas">Sin puntos<small>solo la lista</small></button></div>
+    <span style="font-weight:700;font-size:.95rem">Audioguía grabada</span>
+    <div class="seg" id="audio" style="margin-top:6px"><button data-v="sí, relatos largos en los sitios principales">Sí<small>relatos largos</small></button><button data-v="solo texto">Solo texto</button></div>
+    <label class="f"><span>Idea para el icono (opcional)</span><input type="text" id="icono" placeholder="Ej.: la torre de Pisa con la bandera italiana"><small>Si no, se dibuja un monumento del destino sobre su bandera.</small></label>
+    <label class="f"><span>Cualquier otra cosa</span><textarea id="notas" placeholder="Ej.: cumpleaños el día 3, uno tiene miedo a las alturas…"></textarea></label>
+  </section>
+
+  <!-- 7 · resumen -->
+  <section data-s="7">
+    <h2>Listo para Claude</h2>
+    <div class="card"><b>Qué hacer ahora</b><ol><li>Pulsad <b>Copiar</b>.</li><li>En Claude Code, en la carpeta «Web PL», pegadlo tal cual (ya empieza por <span style="font-family:JetBrains Mono,monospace">/nuevo-viaje</span>).</li><li>Claude investiga, prepara el paquete, descarga el mapa, graba la audioguía y lo publica en esta misma web.</li></ol></div>
+    <div id="faltan"></div>
+    <pre id="out"></pre>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" id="copy" type="button">Copiar para Claude</button><button class="btn" id="dl" type="button">Descargar .json</button><button class="btn ghost" id="reset" type="button">Empezar de cero</button></div>
+  </section>
+</main>
+<nav class="foot"><div><button class="btn" id="prev" type="button">Atrás</button><button class="btn pri" id="next" type="button">Siguiente</button></div></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const N=7,KEY="viaje-nuevo-borrador";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let D={step:1,stages:[{ciudad:"",desde:"",hasta:""}],res:[],sel:{}};
+try{const r=localStorage.getItem(KEY);if(r)D=Object.assign(D,JSON.parse(r))}catch(e){}
+const FIELDS=["nombre","origen","hLlega","hSale","vuelo","zona","viajeros","moviles","correr","dieta","siosi","sugRes","icono","notas"];
+const GROUPS=["medio","coche","grupo","ritmo","andar","presu","gustos","nogustos","juego","audio"];
+const MULTI=new Set(["gustos","nogustos"]);
+const DEF={medio:["avión"],coche:["no"],ritmo:["tranquilo"],andar:["normal"],presu:["medio"],juego:["con niveles y experiencia, pero a ritmo tranquilo"],audio:["sí, relatos largos en los sitios principales"]};
+GROUPS.forEach(g=>{if(!D.sel[g])D.sel[g]=DEF[g]?[...DEF[g]]:[]});
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}},200)}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),1800)}
+
+/* campos simples */
+FIELDS.forEach(id=>{const el=$("#"+id);if(D[id]!=null)el.value=D[id];el.addEventListener("input",()=>{D[id]=el.value;save()})});
+/* botones de elección */
+GROUPS.forEach(g=>{const box=$("#"+g);const btns=[...box.querySelectorAll("button")];
+  const paint=()=>btns.forEach(b=>b.setAttribute("aria-pressed",D.sel[g].includes(b.dataset.v)));
+  btns.forEach(b=>{b.type="button";b.onclick=()=>{const v=b.dataset.v;if(MULTI.has(g)){D.sel[g]=D.sel[g].includes(v)?D.sel[g].filter(x=>x!==v):[...D.sel[g],v]}else{D.sel[g]=D.sel[g][0]===v&&box.dataset.single?[]:[v]}paint();save()}});paint()});
+
+/* etapas */
+function drawStages(){const el=$("#stages");el.innerHTML=D.stages.map((s,i)=>`<div class="stage"><div class="top"><span class="num">${i+1}</span><input type="text" data-k="ciudad" data-i="${i}" placeholder="${i?"Siguiente ciudad o zona":"Ciudad o zona, país"}" value="${esc(s.ciudad)}" aria-label="Destino ${i+1}"><button class="icon-btn" data-up="${i}" ${i?"":"disabled"} aria-label="Subir">↑</button><button class="icon-btn" data-del="${i}" ${D.stages.length>1?"":"disabled"} aria-label="Quitar">✕</button></div><div class="row2"><label class="f" style="margin:0"><span>Llegada</span><input type="date" data-k="desde" data-i="${i}" value="${esc(s.desde)}"></label><label class="f" style="margin:0"><span>Salida</span><input type="date" data-k="hasta" data-i="${i}" value="${esc(s.hasta)}"></label></div></div>`).join("");
+  el.querySelectorAll("input").forEach(inp=>inp.oninput=()=>{const s=D.stages[+inp.dataset.i];s[inp.dataset.k]=inp.value;
+    if(inp.dataset.k==="hasta"&&D.stages[+inp.dataset.i+1]&&!D.stages[+inp.dataset.i+1].desde){D.stages[+inp.dataset.i+1].desde=inp.value;drawStages()}save()});
+  el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{D.stages.splice(+b.dataset.del,1);drawStages();save()});
+  el.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>{const i=+b.dataset.up;[D.stages[i-1],D.stages[i]]=[D.stages[i],D.stages[i-1]];drawStages();save()})}
+$("#addStage").onclick=()=>{const last=D.stages[D.stages.length-1];D.stages.push({ciudad:"",desde:last?.hasta||"",hasta:""});drawStages();save();setTimeout(()=>$$("#stages input[data-k=ciudad]").pop()?.focus(),50)};
+
+/* reservas */
+function drawRes(){const el=$("#reservas");el.innerHTML=D.res.length?D.res.map((r,i)=>`<div class="res"><input type="text" data-k="que" data-i="${i}" placeholder="Qué (free tour, cena…)" value="${esc(r.que)}" aria-label="Qué"><input type="date" data-k="dia" data-i="${i}" value="${esc(r.dia)}" aria-label="Día"><input class="t" type="time" data-k="hora" data-i="${i}" value="${esc(r.hora)}" aria-label="Hora"><button class="icon-btn" data-del="${i}" aria-label="Quitar">✕</button></div>`).join(""):`<p class="hint">Nada todavía.</p>`;
+  el.querySelectorAll("input").forEach(inp=>inp.oninput=()=>{D.res[+inp.dataset.i][inp.dataset.k]=inp.value;save()});
+  el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{D.res.splice(+b.dataset.del,1);drawRes();save()})}
+$("#addRes").onclick=()=>{D.res.push({que:"",dia:D.stages[0]?.desde||"",hora:""});drawRes();save();setTimeout(()=>$$("#reservas input[data-k=que]").pop()?.focus(),50)};
+
+/* resumen */
+const fmtD=d=>d?new Date(d+"T12:00:00").toLocaleDateString("es-ES",{weekday:"short",day:"numeric",month:"short",year:"numeric"}):"¿?";
+const one=g=>D.sel[g][0]||"";
+function data(){return{version:1,nombre:D.nombre||"",etapas:D.stages.filter(s=>s.ciudad.trim()),origen:D.origen||"",medio:one("medio"),llegada:D.hLlega||"",salida:D.hSale||"",transporte:D.vuelo||"",zonaAlojamiento:D.zona||"",cocheAlli:one("coche"),
+  viajeros:+D.viajeros||2,moviles:+D.moviles||2,grupo:one("grupo"),ritmo:one("ritmo"),andar:one("andar"),presupuesto:one("presu"),correr:D.correr||"no",dieta:D.dieta||"",
+  gustos:D.sel.gustos,noGustos:D.sel.nogustos,sioSi:D.siosi||"",reservas:D.res.filter(r=>r.que.trim()),sugerirReservas:D.sugRes||"sí",juego:one("juego"),audioguia:one("audio"),icono:D.icono||"",notas:D.notas||""}}
+function brief(){const x=data();const L=[];
+  L.push("/nuevo-viaje");L.push("");
+  L.push("VIAJE NUEVO"+(x.nombre?" · "+x.nombre:""));
+  L.push("Etapas:");x.etapas.forEach((s,i)=>L.push(`  ${i+1}. ${s.ciudad} · del ${fmtD(s.desde)} al ${fmtD(s.hasta)}`));
+  L.push(`Salimos desde ${x.origen||"¿?"} en ${x.medio}${x.transporte?" ("+x.transporte+")":""}. Llegada el primer día a las ${x.llegada||"¿?"}; salida el último día a las ${x.salida||"¿?"}.`);
+  if(x.zonaAlojamiento)L.push(`Alojamiento por la zona de: ${x.zonaAlojamiento} (sin dirección: la base la ponemos en el móvil).`);
+  L.push(`Coche allí: ${x.cocheAlli}.`);
+  L.push(`Somos ${x.viajeros}${x.grupo?" ("+x.grupo+")":""}; sincronizamos ${x.moviles} móviles.`);
+  L.push(`Ritmo ${x.ritmo}; andar ${x.andar}; presupuesto ${x.presupuesto}. Correr: ${x.correr}.`);
+  if(x.dieta)L.push(`Comida: ${x.dieta}.`);
+  if(x.gustos.length)L.push(`Nos gusta: ${x.gustos.join(", ")}.`);
+  if(x.noGustos.length)L.push(`No nos interesa: ${x.noGustos.join(", ")}.`);
+  if(x.sioSi)L.push(`Sí o sí: ${x.sioSi}`);
+  if(x.reservas.length){L.push("Ya reservado:");x.reservas.forEach(r=>L.push(`  · ${r.que} · ${fmtD(r.dia)}${r.hora?" a las "+r.hora:""}`))}else L.push("Nada reservado todavía.");
+  L.push(`Sugerir qué reservar: ${x.sugerirReservas}.`);
+  L.push(`Juego: ${x.juego}. Audioguía: ${x.audioguia}.`);
+  if(x.icono)L.push(`Icono: ${x.icono}.`);
+  if(x.notas)L.push(`Notas: ${x.notas}`);
+  L.push("");L.push("Datos: "+JSON.stringify(x));
+  return L.join("\n")}
+function missing(){const m=[];const x=data();if(!x.etapas.length)m.push("el destino");x.etapas.forEach((s,i)=>{if(!s.desde||!s.hasta)m.push(`las fechas de «${s.ciudad}»`);else if(s.hasta<s.desde)m.push(`la salida de «${s.ciudad}» es antes que la llegada`)});return m}
+
+/* pasos */
+const secs=$$("section");
+$("#steps").innerHTML=Array.from({length:N},()=>"<i></i>").join("");
+function go(n){D.step=Math.max(1,Math.min(N,n));save();secs.forEach(s=>s.classList.toggle("on",+s.dataset.s===D.step));$$("#steps i").forEach((i,k)=>i.classList.toggle("on",k<D.step));
+  $("#prev").style.display=D.step>1?"":"none";$("#next").style.display=D.step<N?"":"none";
+  if(D.step===N){$("#out").textContent=brief();const m=missing();$("#faltan").innerHTML=m.length?`<div class="warn">Falta ${m.map(esc).join(", ")}. Se puede mandar igual: Claude os lo preguntará.</div>`:`<p class="ok">Todo lo importante está.</p>`}
+  scrollTo({top:0,behavior:"smooth"})}
+$("#prev").onclick=()=>go(D.step-1);$("#next").onclick=()=>go(D.step+1);
+$("#copy").onclick=async()=>{const t=brief();try{await navigator.clipboard.writeText(t);toast("Copiado: pegadlo en Claude Code")}catch(e){const r=document.createRange();r.selectNodeContents($("#out"));getSelection().removeAllRanges();getSelection().addRange(r);toast("Seleccionado: copiadlo con el menú")}};
+$("#dl").onclick=()=>{const x=data();const slug=(x.etapas[0]?.ciudad||"viaje").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+(x.etapas[0]?.desde?"-"+x.etapas[0].desde.slice(0,4):"");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:"application/json"}));a.download=slug+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+$("#reset").onclick=()=>{if(!confirm("¿Borrar todo lo rellenado?"))return;try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+drawStages();drawRes();go(D.step||1);
+</script>
+</body>
+</html>
