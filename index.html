@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nuestros viajes</title>
+<meta name="theme-color" content="#0f1a1d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#0f1a1d;--card:#16262b;--line:#2a4047;--tx:#eef3f1;--muted:#9fb2b0;--lamp:#f2b33d;--lamp-ink:#2a1a00}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#1d3238,var(--bg));color:var(--tx);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;min-height:100vh}
+main{max-width:620px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 16px 40px}
+h1{font:400 2.1rem/1.1 "IM Fell English SC",serif;margin:0 0 6px;color:var(--lamp)}
+p.lead{color:var(--muted);margin:0 0 24px}
+.new{display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;background:var(--lamp);color:var(--lamp-ink);text-decoration:none;font-weight:700;font-size:1.08rem;margin-bottom:28px}
+.new svg{width:30px;height:30px;flex:none}
+.new small{display:block;font-weight:400;font-size:.88rem;opacity:.8}
+h2{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.trip{display:flex;align-items:center;gap:14px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;margin-bottom:10px}
+.trip img{width:56px;height:56px;border-radius:13px;flex:none}
+.trip b{display:block}.trip small{color:var(--muted)}
+.trip:hover,.new:hover{filter:brightness(1.08)}
+.muted{color:var(--muted)}
+footer{margin-top:32px;color:var(--muted);font-size:.82rem}
+</style>
+</head>
+<body>
+<main>
+  <h1>Nuestros viajes</h1>
+  <p class="lead">Cada viaje es un juego con mapa sin conexión, rutas, misiones, audioguía y lista de cosas hechas, compartido entre los dos móviles.</p>
+  <a class="new" href="nuevo/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Diseñar un viaje nuevo<small>Un formulario corto; luego se lo pasáis a Claude</small></span></a>
+  <h2>Viajes preparados</h2>
+<a class="trip" href="edimburgo-2026/"><img src="edimburgo-2026/icon-192.png" alt=""><span><b>Misión Auld Reekie</b><small>Edimburgo · 4–8 de diciembre de 2026</small></span></a>
+  <footer>Mapas © OpenStreetMap. Cada viaje se instala aparte desde su propia página.</footer>
+</main>
+</body>
+</html>
