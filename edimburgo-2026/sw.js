@@ -1,7 +1,7 @@
-﻿// (plantilla del motor: montar.js rellena edimburgo-2026 y mx4vf86d; cada viaje solo borra sus propias cachés)
+﻿// (plantilla del motor: montar.js rellena edimburgo-2026 y mx674v1p; cada viaje solo borra sus propias cachés)
 // Funciona sin conexión: guarda la app, el mapa propio, las fuentes, la audioguía grabada y las teselas ya vistas.
-const CACHE = "viajes-edimburgo-2026-mx4vf86d";
-const AUDIO = "viajes-edimburgo-2026-audio-1";
+const CACHE = "viajes-edimburgo-2026-mx674v1p";
+const AUDIO = "viajes-edimburgo-2026-audio-8738f26c";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-180.png", "datos/mapa.json",
   "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
