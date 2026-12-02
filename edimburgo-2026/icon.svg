@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="r"><rect width="512" height="512" rx="96"/></clipPath>
+    <pattern id="tartan" width="64" height="64" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="64" height="64" fill="#0b4f9c"/>
+      <rect x="0" y="10" width="64" height="12" fill="#2f74c2" opacity=".55"/>
+      <rect x="10" y="0" width="12" height="64" fill="#2f74c2" opacity=".55"/>
+      <rect x="0" y="40" width="64" height="3" fill="#8fb8e8" opacity=".45"/>
+      <rect x="40" y="0" width="3" height="64" fill="#8fb8e8" opacity=".45"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="512" height="512" fill="url(#tartan)"/>
+    <path d="M0 0L512 512M512 0L0 512" stroke="#f4f7fb" stroke-width="78"/>
+    <!-- arco de estrellas -->
+    <g fill="#ffffff">
+      <path d="M256 44l6 13 14 1-10 9 3 14-13-7-13 7 3-14-10-9 14-1z"/>
+      <circle cx="214" cy="62" r="4.5"/><circle cx="298" cy="62" r="4.5"/>
+      <circle cx="176" cy="74" r="3.5"/><circle cx="336" cy="74" r="3.5"/>
+      <circle cx="142" cy="90" r="2.8"/><circle cx="370" cy="90" r="2.8"/>
+    </g>
+    <!-- castillo -->
+    <g fill="#ffffff" stroke="#0b4f9c" stroke-width="5" stroke-linejoin="round">
+      <!-- colina -->
+      <path d="M70 440c40-44 120-60 186-60s146 16 186 60z"/>
+      <!-- torre izquierda -->
+      <path d="M130 392V258h-8v-22h10v10h10v-10h10v10h10v-10h10v22h-8v134z"/>
+      <!-- torre derecha -->
+      <path d="M338 392V270h-8v-20h10v10h10v-10h10v10h10v-10h10v20h-8v122z"/>
+      <!-- muralla -->
+      <path d="M150 392V318h212v74z"/>
+      <!-- torre del homenaje -->
+      <path d="M198 392V188h-10v-26h14v12h14v-12h14v12h14v-12h14v12h14v-12h14v26h-10v204z"/>
+      <!-- torrecillas con bandera -->
+      <path d="M200 162V128l10-18 10 18v34z"/>
+      <path d="M292 162V128l10-18 10 18v34z"/>
+    </g>
+    <g stroke="#ffffff" stroke-width="4"><path d="M210 110V70M302 110V70"/></g>
+    <g fill="#ffffff"><path d="M212 70l28 7-28 9z"/><path d="M304 70l28 7-28 9z"/></g>
+    <!-- ventanas y puerta -->
+    <g fill="#0b4f9c">
+      <rect x="230" y="204" width="14" height="22" rx="7"/><rect x="268" y="204" width="14" height="22" rx="7"/>
+      <rect x="230" y="250" width="14" height="22" rx="7"/><rect x="268" y="250" width="14" height="22" rx="7"/>
+      <rect x="140" y="276" width="10" height="18" rx="5"/><rect x="348" y="288" width="10" height="18" rx="5"/>
+      <rect x="170" y="338" width="10" height="16" rx="5"/><rect x="332" y="338" width="10" height="16" rx="5"/>
+      <path d="M236 392v-42a20 20 0 0 1 40 0v42z"/>
+    </g>
+  </g>
+</svg>
