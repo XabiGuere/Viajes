@@ -502,7 +502,7 @@ const TRIP={
     "<b>Andar poco:</b> casi todo el centro está en un radio de 10 minutos a pie. Para Llandaff, St Fagans y Castell Coch, mejor taxi o bus."],
   appNota:"«Misión Draig Goch» toma su nombre de Y Ddraig Goch, el dragón rojo de la bandera de Gales. Según la leyenda, Merlín vio luchar a un dragón rojo y a uno blanco bajo una colina, y ganó el rojo.",
   guia:[
-    {h:"El partido: Gales–Irlanda",html:`<ul class="g-list"><li><b>Sábado 20 de febrero, Principality Stadium.</b> Es la tercera jornada del Seis Naciones 2027 y el primer partido de Gales en casa.</li><li><b>Saque inicial: 14:10</b>, según el estadio, la WRU y la federación irlandesa. Mirad la hora que pone en vuestras entradas: si dice 14:30, fiaos de la entrada, pero llegad igual una hora antes.</li><li>Las puertas abren unas 2 horas antes. Con 74.000 personas, entrad pronto. Antes del partido se cantan los himnos: «Hen Wlad Fy Nhadau» y, en la grada irlandesa, «Ireland's Call».</li><li>Las bolsas grandes no entran: llevad solo lo necesario, en una bolsa pequeña o en los bolsillos. Comprobad la política de bolsas en principalitystadium.wales.</li><li>Abrigo, aunque se cierre el techo. Comprobad en el billete la puerta (gate) y el asiento, y haced una foto.</li><li>Después: los pubs de alrededor estarán a reventar. Mejor una cena tranquila con mesa reservada que buscar sitio a las 17:00.</li></ul>`},
+    {h:"El partido: Gales–Irlanda",html:`<ul class="g-list"><li><b>Sábado 20 de febrero, Principality Stadium.</b> Es la tercera jornada del Seis Naciones 2027 y el primer partido de Gales en casa.</li><li><b>Saque inicial: 14:10</b>, según el estadio, la WRU y la federación irlandesa. <b>Estad en la puerta hacia las 13:10</b>, una hora antes.</li><li>Las puertas abren unas 2 horas antes. Con 74.000 personas, entrad pronto. Antes del partido se cantan los himnos: «Hen Wlad Fy Nhadau» y, en la grada irlandesa, «Ireland's Call».</li><li>Las bolsas grandes no entran: llevad solo lo necesario, en una bolsa pequeña o en los bolsillos. Comprobad la política de bolsas en principalitystadium.wales.</li><li>Abrigo, aunque se cierre el techo. Comprobad en el billete la puerta (gate) y el asiento, y haced una foto.</li><li>Después: los pubs de alrededor estarán a reventar. Mejor una cena tranquila con mesa reservada que buscar sitio a las 17:00.</li></ul>`},
     {h:"Qué pasa esos días",html:`<div class="tbl"><table><tr><th>Día</th><th>Qué hay</th></tr>
    <tr><td>Toda la semana</td><td>Vacaciones escolares de mitad de trimestre en Gales (half term, del 15 al 19 de febrero, por confirmar): más familias en museos y castillos.</td></tr>
    <tr><td>Vie 19</td><td>Llegan miles de irlandeses: noche animada en Womanby Street, St Mary Street y Caroline Street.</td></tr>
@@ -729,7 +729,7 @@ const RESERVAS=[
  {id:"vueloida",poi:"aeropuerto",n:"Vuelo de ida a Cardiff",date:"2027-02-17",time:"16:00",url:"https://www.cardiff-airport.com/",note:"Hora por confirmar. No hay vuelo directo desde Vitoria ni desde Bilbao: suele ir con escala. Cambiad la hora aquí cuando la tengáis"},
  {id:"castillo",poi:"castillo",n:"Castillo de Cardiff (entrada y visita guiada)",date:"2027-02-18",time:"10:00",url:"https://www.cardiffcastle.com/",note:"Comprad online; preguntad por el descuento para mayores de 60"},
  {id:"concierto",poi:"womanby",n:"Concierto en Womanby Street o en el Millennium Centre",date:"2027-02-18",time:"20:00",url:"https://www.clwb.net/",note:"Mirad también wmc.org.uk (con butacas) y tinyrebel.co.uk"},
- {id:"partido",poi:"estadio",n:"Gales–Irlanda · Seis Naciones",date:"2027-02-20",time:"14:10",url:"https://www.principalitystadium.wales/",note:"Ya tenéis las entradas. La web oficial da el saque a las 14:10 (vosotros apuntasteis 14:30): mirad la hora en la entrada. Llegad una hora antes",pre:1},
+ {id:"partido",poi:"estadio",n:"Gales–Irlanda · Seis Naciones (en la puerta; saque 14:10)",date:"2027-02-20",time:"13:10",url:"https://www.principalitystadium.wales/",note:"Ya tenéis las entradas. Saque inicial a las 14:10: estad en la puerta hacia las 13:10",pre:1},
  {id:"cenapartido",poi:"oldarcade",n:"Cena después del partido",date:"2027-02-20",time:"20:00",url:GQ("restaurant Cardiff city centre book table"),note:"Esa noche todo está lleno: reservad mesa en un restaurante del centro con semanas de antelación"},
  {id:"roast",poi:"plymouth",n:"Sunday roast en el Plymouth Arms (St Fagans)",date:"2027-02-21",time:"13:15",url:GQ("Plymouth Arms St Fagans book table"),note:"Se llena los domingos"},
  {id:"castellcoch",poi:"castellcoch",n:"Castell Coch (entrada Cadw) y taxi",date:"2027-02-22",time:"10:30",url:"https://cadw.gov.wales/visit/places-to-visit/castell-coch",note:"Comprobad cierres de invierno. Reservad taxi de ida y de vuelta"},
@@ -749,7 +749,7 @@ const MALETA=[
  {g:"Calzado",items:[["zapatos","Calzado cómodo e impermeable con buena suela","Adoquines y bosques mojados"],["zapatos2","Segundo par por si se moja el primero",""]]},
  {g:"Neceser y salud",items:[["liquidos","Líquidos de 100 ml en bolsa transparente",""],["medicinas","Medicinas habituales con su receta o prospecto","Llevadlas en el equipaje de mano"],["analgesicos","Paracetamol o ibuprofeno",""],["gafas","Gafas de repuesto o de lectura",""],["crema","Crema hidratante y cacao","El viento reseca"]]},
  {g:"Tecnología",items:[["adaptador","Adaptador de enchufe tipo G","Uno por persona"],["bateria","Batería externa","El día del partido el móvil se gasta"],["roaming","Mirar la tarifa de roaming de Reino Unido","No está en el roaming de la UE"]]},
- {g:"Antes de salir",items:[["t_vuelos","Confirmar horas de los vuelos de ida y vuelta","Y cambiarlas en Reservas"],["t_hora","Confirmar la hora del partido en la entrada","La web oficial da las 14:10"],["t_base","Fijar la base en la app (en cada móvil)",""],["t_offline","Preparar la app sin conexión","Guía → Preparar sin conexión"],["t_reservas","Reservar la cena del sábado y el Sunday roast",""],["t_taxi","Guardar el número de una empresa de taxis de Cardiff",""]]},
+ {g:"Antes de salir",items:[["t_vuelos","Confirmar horas de los vuelos de ida y vuelta","Y cambiarlas en Reservas"],["t_hora","Hora del partido: saque a las 14:10","En la puerta hacia las 13:10"],["t_base","Fijar la base en la app (en cada móvil)",""],["t_offline","Preparar la app sin conexión","Guía → Preparar sin conexión"],["t_reservas","Reservar la cena del sábado y el Sunday roast",""],["t_taxi","Guardar el número de una empresa de taxis de Cardiff",""]]},
  {g:"Para la vuelta",items:[["v_compras","Welsh cakes y bara brith bien envueltos",""],["v_liquidos","El whisky o la cerveza en la maleta facturada","Más de 100 ml no pasan el control"],["v_boarding","Tarjetas de embarque de la vuelta",""]]}
 ];
 
@@ -1016,7 +1016,7 @@ const P=[
  d:"La catedral del rugby galés, en pleno centro y con techo que se cierra.",
  h:"Se inauguró en 1999 para la Copa del Mundo de Rugby, en el mismo sitio del viejo National Stadium junto al río Taff. Caben unas 74.500 personas y tiene techo retráctil. Lo extraordinario es que está en mitad de la ciudad: se sale del pub y se entra en el estadio. Cuando canta todo el estadio el himno galés, «Hen Wlad Fy Nhadau», se dice que vale más que el propio partido.",
  cur:["Aquí se han jugado finales de la FA Cup y de la Champions League (2017) y conciertos de los Rolling Stones, U2 y Beyoncé.","El himno galés se escribió en 1856 en Pontypridd, a 20 km de aquí. Fue el primer himno nacional que se cantó antes de un partido, en 1905, contra los All Blacks."],
- tip:"Sábado 20, saque inicial a las 14:10 (comprobad vuestras entradas). Llegad a la puerta una hora antes, con abrigo y sin bolsas grandes. Los visitantes pueden hacer el tour del estadio otros días, pero no la semana del partido.",
+ tip:"Sábado 20, saque inicial a las 14:10. Llegad a la puerta hacia las 13:10, con abrigo y sin bolsas grandes. Los visitantes pueden hacer el tour del estadio otros días, pero no la semana del partido.",
  hor:"Partido: sáb 20 feb, 14:10"},
 {id:"armspark",n:"Cardiff Arms Park",c:"rugby",ll:[51.4795,-3.1845],xp:20,tags:["rugby"],
  d:"El campo histórico del rugby galés, pegado al gran estadio.",
@@ -1237,12 +1237,12 @@ const DAYS=[
  rain:{t:"Con lluvia, alargad el museo (tiene café) y en Llandaff entrad directos a la catedral. Para el té, Insole Court.",ids:["museonacional","llandaffcat","insole"]}},
 {id:"d3",date:"2027-02-20",lab:"Sáb 20",t:"Día de partido: Gales–Irlanda",
  wx:"Saque inicial 14:10 · centro cerrado al tráfico",
- intro:"El gran día. Desayuno en el mercado, un paseo para ver el ambiente con calma y a la puerta del estadio una hora antes del saque inicial (14:10; comprobad la hora en vuestras entradas). Después, descanso y cena tranquila. Cantad el himno aunque no os sepáis la letra.",
+ intro:"El gran día. Desayuno en el mercado, un paseo para ver el ambiente con calma y a la puerta del estadio a las 13:10, una hora antes del saque inicial de las 14:10. Después, descanso y cena tranquila. Cantad el himno aunque no os sepáis la letra.",
  stops:[
   ["mercado","09:30","Desayuno: Welsh cakes, té y algo caliente","walk"],
   ["armspark","11:30","Ambiente junto al viejo Arms Park","walk"],
   ["cityarms","12:00","Ambiente de partido (de pie y lleno)","walk"],
-  ["estadio","13:00","¡A la puerta! Himnos y saque inicial a las 14:10","walk"],
+  ["estadio","13:10","¡A la puerta una hora antes! Himnos y saque inicial a las 14:10","walk"],
   ["base","17:00","Descanso (la ciudad estará llena)","walk"],
   ["oldarcade","20:00","Celebrar (o llorar) con galeses e irlandeses","walk"]
  ],

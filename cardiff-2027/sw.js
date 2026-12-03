@@ -1,6 +1,6 @@
-// (plantilla del motor: montar.js rellena cardiff-2027 y mx7ibird; cada viaje solo borra sus propias cachés)
+// (plantilla del motor: montar.js rellena cardiff-2027 y mx7p3ftl; cada viaje solo borra sus propias cachés)
 // Funciona sin conexión: guarda la app, el mapa propio, las fuentes, la audioguía grabada y las teselas ya vistas.
-const CACHE = "viajes-cardiff-2027-mx7ibird";
+const CACHE = "viajes-cardiff-2027-mx7p3ftl";
 const AUDIO = "viajes-cardiff-2027-audio-99914b93";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-180.png", "datos/mapa.json",
   "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"];
